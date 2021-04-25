@@ -12,6 +12,14 @@
 - split up renderer implementation into components, so the source/header sizes are more manageable
 - fix a few incorrectly named icons
 - Removed almost all usages of list-like types from the renderer 
+- Internal changes
+  - Signal/slot connections no longer store binds arrays and `connect` no longer takes them as a parameter.
+  - Add disconnect_all method that breaks all specific signal connections from this object to the target.
+  - make `Object::free` into virtual public function, callable from scripts.
+  - introduce `object_for_entity` helper that converts `GameEntity` into `Object *`
+  - compacted data type layouts by reordering their members to reduce the amount of memory used to hold them.
+  - 
+
 
 ## Things in progess
 - [ ] Proper Game->Renderer synchronization points + worker thread/graph support using enkiTS
