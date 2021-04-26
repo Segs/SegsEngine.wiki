@@ -13,10 +13,30 @@
 - split up renderer implementation into components, so the source/header sizes are more manageable
 - fix a few incorrectly named icons
 - Removed almost all usages of list-like types from the renderer 
+
+
+## Things in progess
+- [ ] Proper Game->Renderer synchronization points + worker thread/graph support using enkiTS
+- [ ] Untangling Renderer entity interdependencies.
+
+## Todo's
+- [ ] remove occluder list from RasterizerCanvasLightOccluderInstanceComponent
+- [ ] check if `Variant` marshaller is using `entt::to_integral` correctly ( maybe it should only use the idx part of the entity's id?)
+
+
+## Generic info about soc tool
+
+Supports two operation modes:
+- Extract reflection data from all/selected files in a given folder/path into a JSON file.
+- Use the previously generated JSON file to create type/method runtime data ( basically replace the hand-written `bind_methods` with automatically created ones )
+
+
 - Internal changes
   - Signal/slot connections no longer store binds arrays and `connect` no longer takes them as a parameter.
   - Add disconnect_all method that breaks all specific signal connections from this object to the target.
   - make `Object::free` into virtual public function, callable from scripts.
+  - more rendering server's methods take `Span<>` parameters
+    - canvas_item_add_multiline
   - introduce `object_for_entity` helper that converts `GameEntity` into `Object *`
   - compacted data type layouts by reordering their members to reduce the amount of memory used to hold them.
   - `Dictionary` class `key` type has been set to `StringName` instead of `Variant`
@@ -36,26 +56,10 @@
   - remove virtual keyboard support
   - remove big-endian support from StreamPeer
   - remove raw `XPM` support from Image.
+    - "atlas import failed" icon is now embedded as a png file.
   - `math/bsp_tree` since it's not used anywhere.
   - `Object` support for `user` signals.
   - `Object` no longer exposes call-by-name functionality to scripting languages.
   - object_id header, since it's no longer needed.
   - RefPtr now has two separated 'entity' accessors `get_rid` and `get_phys_rid` where the returned object type is RenderingEntity and generic RID.
-  - Variant no longer has `is_shared` and `is_one`
-
-
-## Things in progess
-- [ ] Proper Game->Renderer synchronization points + worker thread/graph support using enkiTS
-- [ ] Untangling Renderer entity interdependencies.
-
-## Todo's
-- [ ] remove occluder list from RasterizerCanvasLightOccluderInstanceComponent
-- [ ] check if `Variant` marshaller is using `entt::to_integral` correctly ( maybe it should only use the idx part of the entity's id?)
-
-
-## Generic info about soc tool
-
-Supports two operation modes:
-- Extract reflection data from all/selected files in a given folder/path into a JSON file.
-- Use the previously generated JSON file to create type/method runtime data ( basically replace the hand-written `bind_methods` with automatically created ones )
-
+  - Variant no longer has `is_shared` and `is_one` methods
