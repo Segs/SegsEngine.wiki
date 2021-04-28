@@ -51,6 +51,7 @@ Supports two operation modes:
   - add `PROFILE_VALUE` and `PROFILE_VALUE_CFG` macros that record named values in profiling runs.
   - ObjectDB is now just a simple namespace with two methods.
   - Variant now supports construction/conversion to GameEntity/RenderingEntity and conversion to Span<Color>.
+  - SceneTree::flush_transform_notifications now uses entt::view<DirtXFormMarker,SceneTreeLink> to visit all nodes.
 - Removals
   - remove Pvrtc and Etc/Etc2 texture support ( those are in use on mobiles ).
   - remove virtual keyboard support
@@ -61,5 +62,8 @@ Supports two operation modes:
   - `Object` support for `user` signals.
   - `Object` no longer exposes call-by-name functionality to scripting languages.
   - object_id header, since it's no longer needed.
-  - RefPtr now has two separated 'entity' accessors `get_rid` and `get_phys_rid` where the returned object type is RenderingEntity and generic RID.
+  - RefPtr now has two separated 'entity' accessors `get_rid` and `get_phys_rid` where the returned object type is RenderingEntity and 
+generic RID.
   - Variant no longer has `is_shared` and `is_one` methods
+  - SceneTree::GROUP_CALL_MULTILEVEL (was unused)
+  
