@@ -13,6 +13,7 @@
 - split up renderer implementation into components, so the source/header sizes are more manageable
 - fix a few incorrectly named icons
 - Removed almost all usages of list-like types from the renderer 
+- GUI/Control class data is now located in an ECS component `ControlData` wrapped by `get_control_data` accessor
 
 
 ## Things in progess
