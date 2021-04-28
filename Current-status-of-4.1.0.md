@@ -50,8 +50,9 @@ Supports two operation modes:
   - `ClassDB::bind_helper` no longer takes unused `instance_type` parameter.
   - add `PROFILE_VALUE` and `PROFILE_VALUE_CFG` macros that record named values in profiling runs.
   - ObjectDB is now just a simple namespace with two methods.
-  - Variant now supports construction/conversion to GameEntity/RenderingEntity and conversion to Span<Color>.
-  - SceneTree::flush_transform_notifications now uses entt::view<DirtXFormMarker,SceneTreeLink> to visit all nodes.
+  - Variant now supports construction/conversion to `GameEntity`/`RenderingEntity` and conversion to `Span<Color>`.
+  - `SceneTree::flush_transform_notifications` now uses `entt::view<DirtXFormMarker,SceneTreeLink>` to visit all nodes.
+  - Introduced a common enum for text alignment: `UiTextAlign`
 - Removals
   - remove Pvrtc and Etc/Etc2 texture support ( those are in use on mobiles ).
   - remove virtual keyboard support
