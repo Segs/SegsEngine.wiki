@@ -13,8 +13,11 @@
 - split up renderer implementation into components, so the source/header sizes are more manageable
 - fix a few incorrectly named icons
 - Removed almost all usages of list-like types from the renderer 
-- GUI/Control class data is now located in an ECS component `ControlData` wrapped by `get_control_data` accessor
-
+- Refactored draw_rect method into 2: `draw_rect_filled` / `draw_rect_stroke`
+- `CanvasItem`'s `draw_polygon` and `draw_colored_polygon` take `Span`s as parameters now 
+- Split a few classes into Logic/ComponentData 
+  - Control and ControlData
+  - Buton and ButtonDrawableComponent
 
 ## Things in progess
 - [ ] Proper Game->Renderer synchronization points + worker thread/graph support using enkiTS
